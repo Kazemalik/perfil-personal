@@ -1,0 +1,268 @@
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background:
+        linear-gradient(rgba(18, 18, 18, 0.76),
+            rgba(18, 18, 18, 0.88)),
+        url("Imagenes/fondo.jpeg") center 45% / cover no-repeat;
+    background-color: #121212;
+    color: #f1f1f1;
+    margin: 0;
+    padding: 32px;
+    line-height: 1.6;
+}
+
+h1 {
+    color: #40e9b0;
+    animation: aparecer 700ms ease-out both;
+
+}
+
+img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border: 3px solid #40e9b0;
+    border-radius: 50%;
+    animation: aparecer-foto 800ms ease-out 150ms both;
+    display: block;
+}
+
+h2 {
+    color: #40e9b0;
+    margin-top: 30px;
+    animation: entrar-seccion 700ms ease-out 250ms both;
+}
+
+li {
+    margin-bottom: 8px;
+    padding: 12px;
+    border-left: 4px solid #40e9b0;
+    border-radius: 8px;
+    transition: transform 0.35s ease, background-color 0.35s ease;
+    animation: entrar-pasatiempo 600ms ease-out var(--retraso, 0ms) backwards;
+    position: relative;
+    background-color: rgba(30, 30, 30, 0.62);
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+li:hover {
+    transform: translateX(8px);
+    background-color: rgba(36, 45, 42, 0.94);
+}
+
+li:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: resplandor 500ms ease-out;
+}
+
+.contenedor {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    img {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+.salto-contenido {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 8px 12px;
+    color: #121212;
+    background-color: #40e9b0;
+    transform: translateY(-150%);
+}
+
+.salto-contenido:focus {
+    transform: translateY(0);
+}
+
+li:nth-child(1) {
+    --retraso: 200ms;
+}
+
+li:nth-child(2) {
+    --retraso: 350ms;
+}
+
+li:nth-child(3) {
+    --retraso: 500ms;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecer-foto {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes resplandor {
+    0% {
+        box-shadow: 0 0 0 rgba(64, 233, 176, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 12px rgba(64, 233, 176, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(64, 233, 176, 0);
+    }
+}
+
+@keyframes entrar-seccion {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes entrar-pasatiempo {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+a:focus-visible {
+    outline: 3px solid #40e9b0;
+    outline-offset: 4px;
+}
+
+nav {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #40e9b0;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 20px;
+}
+
+li h3 {
+    margin: 0 0 8px;
+    color: #40e9b0;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
+li p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+#formacion-proyectos article {
+    position: relative;
+    padding: 16px;
+    background-color: rgba(30, 30, 30, 0.62);
+    border-left: 4px solid #40e9b0;
+    border-radius: 8px;
+    transition: transform 0.35s ease, background-color 0.35s ease;
+}
+
+#formacion-proyectos article:hover {
+    transform: translateX(8px);
+    background-color: rgba(36, 45, 42, 0.94);
+}
+
+#formacion-proyectos article:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: resplandor 500ms ease-out;
+}
+
+#formacion-proyectos h3 {
+    margin: 0 0 8px;
+    color: #40e9b0;
+    font-size: 1rem;
+}
+
+
+#formacion-proyectos article p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+#formacion-proyectos article+article {
+    margin-top: 8px;
+}
